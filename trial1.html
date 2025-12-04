@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GATE ME</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #34dbca;
+        --secondary-color: #3498db;
+        --accent-color: #e74c3c;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        color: var(--dark-color);
+        background-color: var(--light-color);
+        overflow-x: hidden;
+      }
+
+      /* Animated Math/Engineering Background */
+      .eng-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.1;
+        overflow: hidden;
+      }
+
+      .eng-symbol {
+        position: absolute;
+        color: rgba(67, 97, 238, 0.3);
+        font-size: 24px;
+        animation: float 15s infinite linear;
+        user-select: none;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+        }
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        padding: 2.5rem 0;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 2.8rem;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-weight: 300;
+        margin-top: 0.5rem;
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .search-container {
+        margin: 2rem auto;
+        max-width: 70%;
+      }
+
+      #topic-search {
+        width: 100%;
+        padding: 12px 20px;
+        border-radius: 50px;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        font-size: 1rem;
+        outline: none;
+      }
+
+      .sections-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        padding: 2rem 0;
+      }
+
+      .section-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .section-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .section-card:hover .section-icon {
+        transform: scale(1.1);
+        color: var(--accent-color);
+      }
+
+      .section-content {
+        padding: 1.8rem;
+      }
+
+      .section-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+        transition: all 0.3s ease;
+        --icon-size: clamp(5rem, 10% + 1rem, 5rem);
+        width: var(--icon-size);
+        height: var(--icon-size);
+        margin: 0 auto 1rem;
+      }
+
+      .section-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+      }
+
+      .section-number {
+        font-size: 0.9rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: inline-block;
+        background: rgba(67, 97, 238, 0.1);
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        margin: 0.5rem 0;
+        color: var(--dark-color);
+        font-weight: 600;
+      }
+
+      .resource-links {
+        display: flex;
+        gap: 10px;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .resource-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 15px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .video-link {
+        background-color: #ff0000;
+        color: white;
+      }
+
+      .notes-link {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .quiz-link {
+        background-color: #4caf50;
+        color: white;
+      }
+
+      .resource-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .video-link:hover {
+        background-color: #cc0000;
+      }
+
+      .notes-link:hover {
+        background-color: var(--secondary-color);
+      }
+
+      .quiz-link:hover {
+        background-color: #3e8e41;
+      }
+
+      .resource-link i {
+        margin-right: 5px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 0;
+        background: linear-gradient(135deg, var(--dark-color), #343a40);
+        color: white;
+        margin-top: 3rem;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 1.5rem;
+      }
+
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+      }
+
+      @media (max-width: 768px) {
+        .sections-grid {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .section-content {
+          padding: 1.5rem;
+        }
+
+        .search-container {
+          max-width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Engineering Background -->
+    <div class="eng-background" id="engBackground"></div>
+
+    <header>
+      <div class="container">
+        <h1>GATE ME 2026</h1>
+        <p class="subtitle">
+          Comprehensive Resources for Mechanical Engineering Aspirants
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="search-container">
+        <input type="text" id="topic-search" placeholder="Search topics..." />
+      </div>
+
+      <div class="sections-grid">
+        <!-- Section 1 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img src="./images/math.png" alt="Math" loading="lazy" />
+            </div>
+            <div class="section-number">Section 01</div>
+            <h3 class="section-title">Engineering Mathematics</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLJKlo9T3RaLRVpKSA--tNZS65wtQp1dDr"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Engineering Mathematics/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/mechanics.png"
+                alt="Mechanics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 02</div>
+            <h3 class="section-title">Engineering Mechanics</h3>
+            <div class="resource-links">
+              <a
+                href="https://youtube.com/playlist?list=PLjtQ3BMex7hu0Ln7R58nvkgDDcFSemYqi&si=xQGZKWuKz5XAD6Um"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a href="#" class="resource-link notes-link" target="_blank">
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/bridge.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 03</div>
+            <h3 class="section-title">Strength of Materials</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QRZgIn6AGZXECvTph0_T5uU"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Strength of Materials 1/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img src="./images/kdm.png" alt="Manufacturing" loading="lazy" />
+            </div>
+            <div class="section-number">Section 04</div>
+            <h3 class="section-title">TOM & Vibrations</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QQy-wQaC8c13Xhpp31ISo0d"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/TOM Vibrations/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img src="./images/brakes.png" alt="Dynamics" loading="lazy" />
+            </div>
+            <div class="section-number">Section 05</div>
+            <h3 class="section-title">Machine Design</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QTvDlrc3iLMVkkPuC5f-cMg"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Machine Design/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/pressure.png"
+                alt="Machine Design"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 06</div>
+            <h3 class="section-title">Fluid Mechanics</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QS2_XPauNttLD5NtGvfz5N_"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Fluid Mechanics/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/convection.png"
+                alt="Machine Design"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 07</div>
+            <h3 class="section-title">Heat Transfer</h3>
+            <div class="resource-links">
+              <a
+                href="https://youtube.com/playlist?list=PLJKlo9T3RaLS7FwLdHrVyLPLSTCGQXAdb&si=Fn6EbAmc_sIZUM8y"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Heat transfer/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/thermodynamics.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 08</div>
+            <h3 class="section-title">Thermodynamics</h3>
+            <div class="resource-links">
+              <a
+                href="https://youtube.com/playlist?list=PLJKlo9T3RaLTlKjyXDvCvRQ4U1NmL4ATd&si=vopffEo7yrEVFfrc"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Thermodynamics/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 8 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/turbine.png"
+                alt="Heat Transfer"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 09</div>
+            <h3 class="section-title">Applied Thermodynamics</h3>
+            <div class="resource-links">
+              <a
+                href="https://youtube.com/playlist?list=PLJKlo9T3RaLSxZWOwzu6ma-v1qqtT6Cfp&si=TN-UtQXZGq_xraKJ"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Applied Thermodynamics/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/compressor.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 10</div>
+            <h3 class="section-title">Turbomachines</h3>
+            <div class="resource-links">
+              <a
+                href="https://youtube.com/playlist?list=PLJKlo9T3RaLTBEOn-C71Yu-rL1GqbEDO9&si=grtkiXQmMymZRMKj"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/Turbomachinery/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/crystal.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 11</div>
+            <h3 class="section-title">Material Science</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLJKlo9T3RaLS5-BG2jrLeCH0163t8AfVn"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos 1
+              </a>
+              <a href="#" class="resource-link notes-link" target="_blank">
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <a
+                href="https://www.youtube.com/playlist?list=PLJKlo9T3RaLRuXbvr_R5RaL7eMCdGLIdq"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos 2
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/grinding.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 12</div>
+            <h3 class="section-title">Manufacturing Process 1</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLJKlo9T3RaLSAFGBEdNIlmF8oUFw_reHe"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos 1
+              </a>
+              <a href="#" class="resource-link notes-link" target="_blank">
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QRxcBQ6wCCxLf3IggOnE_cA"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos 2
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/drilling.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 13</div>
+            <h3 class="section-title">Manufacturing Process 2</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QQXcDwZFnnzU0LA8shANfUe"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a href="#" class="resource-link notes-link" target="_blank">
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/metrology.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 14</div>
+            <h3 class="section-title">Metrology and Casting</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLJKlo9T3RaLTHytM_NwUiHkxVdArDp3RN"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a href="#" class="resource-link notes-link" target="_blank">
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/industrial.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 15</div>
+            <h3 class="section-title">Industrial Engineering</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QSwZLUoc23dvCm_eSvZNIj7"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos 1
+              </a>
+              <a href="#" class="resource-link notes-link" target="_blank">
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QSsnsOvdn2H-OH4OteHgpLV"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos 2
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/rocket.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 16</div>
+            <h3 class="section-title">Design Drawing and Safety</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QSE4Ifyz27CctM32tUDpO3G"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/Design Drawing and Safety/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/rocket.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 17</div>
+            <h3 class="section-title">Standards and Quality Practices</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLubSXdm5X4QT1lTe2V3D6tHKM4XSMmWxS"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/Standards and Quality Practices/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/rocket.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 18</div>
+            <h3 class="section-title">
+              Information and Communication Technologies ICT
+            </h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLmqG3O2cPPH0F0YDf2WeKUI3JLARBuMtL"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/Information and Communication Technologies ICT/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/rocket.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 18</div>
+            <h3 class="section-title">Mechatronics and Robotics</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLmqG3O2cPPH0U4r402uJxF_eo8zGNK9_T"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/Mechatronics/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/rocket.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 19</div>
+            <h3 class="section-title">Energy and Environment</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLmqG3O2cPPH25H47wGW3wim8DfwHUcLJ4"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/Energy and Environment/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/rocket.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 20</div>
+            <h3 class="section-title">Project Management</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLmqG3O2cPPH1-xT7po85ci3stUQfXUyJy"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/Project Management/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/rocket.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 21</div>
+            <h3 class="section-title">Engineering Ethics</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLJKlo9T3RaLQy3hlZ_-JPHw5NyXmxsvJO"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/Engineering Ethics/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section-card">
+          <div class="section-content">
+            <div class="section-icon">
+              <img
+                src="./images/aptitude.png"
+                alt="Thermodynamics"
+                loading="lazy"
+              />
+            </div>
+            <div class="section-number">Section 22</div>
+            <h3 class="section-title">General Aptitude</h3>
+            <div class="resource-links">
+              <a
+                href="https://www.youtube.com/playlist?list=PLJKlo9T3RaLR9WbNqT9Zoj7cElHQp05fz"
+                class="resource-link video-link"
+                target="_blank"
+              >
+                <i class="fas fa-play"></i> Videos
+              </a>
+              <a
+                href="./Notes/General Studies & Engineering Aptitude/General Aptitude/"
+                class="resource-link notes-link"
+                target="_blank"
+              >
+                <i class="fas fa-file-alt"></i> Notes
+              </a>
+              <!-- <a href="#" class="resource-link quiz-link" target="_blank">
+                <i class="fas fa-question-circle"></i> Quizzes
+              </a> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <h3>GATE ME 2026</h3>
+        <p>
+          Your comprehensive resource for Mechanical Engineering preparation
+        </p>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8">
+          © 2025 GATE ME. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Create animated engineering symbols in background
+      document.addEventListener("DOMContentLoaded", function () {
+        const engBackground = document.getElementById("engBackground");
+        const engSymbols = [
+          "π",
+          "θ",
+          "∑",
+          "∫",
+          "√",
+          "∞",
+          "Δ",
+          "σ",
+          "μ",
+          "α",
+          "β",
+          "γ",
+          "≈",
+          "≠",
+          "≤",
+          "≥",
+          "±",
+          "∴",
+          "∵",
+          "∩",
+          "∪",
+          "∈",
+          "∉",
+          "∅",
+          "∠",
+          "⊥",
+          "∥",
+          "≅",
+          "∼",
+          "≡",
+          "⊕",
+          "⊗",
+          "⊙",
+          "⋮",
+          "⋯",
+          "⋰",
+          "⋱",
+          "∀",
+          "∃",
+          "∄",
+          "∏",
+          "∐",
+          "∮",
+          "∴",
+          "∵",
+          "∶",
+          "∷",
+          "≔",
+          "≕",
+          "≜",
+          "≝",
+          "≟",
+          "⊂",
+          "⊃",
+          "⊆",
+          "⊇",
+          "⊄",
+          "⊅",
+          "⊈",
+          "⊉",
+          "⊊",
+          "⊋",
+          "⊍",
+          "⊎",
+          "⊏",
+          "⊐",
+          "⊑",
+          "⊒",
+          "⊓",
+          "⊔",
+          "⊕",
+          "⊖",
+          "⊗",
+          "⊘",
+          "⊙",
+          "⊚",
+          "⊛",
+          "⊜",
+          "⊝",
+          "⊞",
+          "⊟",
+          "⊠",
+          "⊡",
+          "⊢",
+          "⊣",
+          "⊤",
+          "⊥",
+          "⊦",
+          "⊧",
+          "⊨",
+          "⊩",
+          "⊪",
+          "⊫",
+          "⊬",
+          "⊭",
+          "⊮",
+          "⊯",
+          "⊰",
+          "⊱",
+          "⊲",
+          "⊳",
+          "⊴",
+          "⊵",
+          "⊶",
+          "⊷",
+          "⊸",
+          "⊹",
+          "⊺",
+          "⊻",
+          "⊼",
+          "⊽",
+          "⊾",
+          "⊿",
+          "⋀",
+          "⋁",
+          "⋂",
+          "⋃",
+          "⋄",
+          "⋅",
+          "⋆",
+          "⋇",
+          "⋈",
+          "⋉",
+          "⋊",
+          "⋋",
+          "⋌",
+          "⋍",
+          "⋎",
+          "⋏",
+          "⋐",
+          "⋑",
+          "⋒",
+          "⋓",
+          "⋔",
+          "⋕",
+          "⋖",
+          "⋗",
+          "⋘",
+          "⋙",
+          "⋚",
+          "⋛",
+          "⋜",
+          "⋝",
+          "⋞",
+          "⋟",
+          "⋠",
+          "⋡",
+          "⋢",
+          "⋣",
+          "⋤",
+          "⋥",
+          "⋦",
+          "⋧",
+          "⋨",
+          "⋩",
+          "⋪",
+          "⋫",
+          "⋬",
+          "⋭",
+          "⋮",
+          "⋯",
+          "⋰",
+          "⋱",
+          "⋲",
+          "⋳",
+          "⋴",
+          "⋵",
+          "⋶",
+          "⋷",
+          "⋸",
+          "⋹",
+          "⋺",
+          "⋻",
+          "⋼",
+          "⋽",
+          "⋾",
+          "⋿",
+          "F=ma",
+          "P=F/A",
+          "E=mc²",
+          "v=u+at",
+          "s=ut+½at²",
+          "v²=u²+2as",
+          "τ=r×F",
+          "W=∫F·ds",
+          "P=W/t",
+          "η=W/Q",
+          "Q=mcΔT",
+          "PV=nRT",
+          "F=ρVg",
+          "Q=Av",
+          "σ=F/A",
+          "ε=ΔL/L",
+          "E=σ/ε",
+          "G=τ/γ",
+          "K=-V(ΔP/ΔV)",
+          "λ=v/f",
+          "I=P/A",
+          "dB=10log(I/I₀)",
+          "n=c/v",
+          "sinθ₁/sinθ₂=v₁/v₂=n₂/n₁",
+          "1/f=1/v+1/u",
+          "m=-v/u",
+          "E=hf",
+          "λ=h/p",
+          "ΔxΔp≥ħ/2",
+          "ψ=ψ(x,t)",
+          "Hψ=Eψ",
+          "σ=N/A",
+          "τ=Tr/J",
+          "θ=TL/GJ",
+          "δ=PL/AE",
+          "ω=2πf",
+          "T=1/f",
+          "a=v²/r",
+          "L=Iω",
+          "τ=dL/dt",
+          "F=Gm₁m₂/r²",
+          "V=IR",
+          "P=VI",
+          "Q=CV",
+          "V=L(dI/dt)",
+          "X_L=ωL",
+          "X_C=1/ωC",
+          "Z=√(R²+(X_L-X_C)²)",
+          "f₀=1/(2π√(LC))",
+          "η=W_out/W_in",
+          "COP=Q_L/W",
+          "ε=1-Q_L/Q_H",
+          "S=∫dQ/T",
+          "ΔS≥0",
+          "F=U-TS",
+          "G=H-TS",
+          "μ=(∂G/∂n)_T,P",
+          "k=Ae^(-E_a/RT)",
+          "Re=ρvD/μ",
+          "Nu=hD/k",
+          "Pr=μc_p/k",
+          "St=fL/v",
+          "Fr=v/√(gL)",
+          "We=ρv²L/σ",
+          "Ma=v/a",
+          "Kn=λ/L",
+          "Pe=Re·Pr",
+          "Ra=Gr·Pr",
+          "Bi=hL/k",
+          "Fo=αt/L²",
+          "ψ=ψ(r,θ,φ)",
+          "∇²ψ=0",
+          "∇·D=ρ",
+          "∇·B=0",
+          "∇×E=-∂B/∂t",
+          "∇×H=J+∂D/∂t",
+          "F=q(E+v×B)",
+          "B=μ₀I/(2πr)",
+          "Φ=∫B·dA",
+          "ε=-dΦ/dt",
+          "L=Φ/I",
+          "U=½LI²",
+          "F/l=μ₀I₁I₂/(2πd)",
+          "E=-∇V",
+          "V=∫E·dl",
+          "C=Q/V",
+          "τ=RC",
+          "I=dQ/dt",
+          "P=ε₀χ_eE",
+          "M=χ_mH",
+          "D=ε₀E+P",
+          "H=B/μ₀-M",
+          "ε_r=1+χ_e",
+          "μ_r=1+χ_m",
+          "n=√(ε_rμ_r)",
+          "v=1/√(εμ)",
+          "S=E×H",
+          "I=<S>",
+          "R=ρL/A",
+          "σ=1/ρ",
+          "α=(1/R)(dR/dT)",
+          "E_g=E_c-E_v",
+          "n_i=√(N_cN_v)e^(-E_g/2kT)",
+          "n=p=n_i",
+          "σ=q(nμ_n+pμ_p)",
+          "E_F=(E_c+E_v)/2+(kT/2)ln(N_v/N_c)",
+          "τ=1/(σ_nv_thN_t)",
+          "D_n=μ_n(kT/q)",
+          "L_n=√(D_nτ_n)",
+          "J_n=qD_n(dn/dx)+qnμ_nE",
+          "V_T=kT/q",
+          "I_0=AeD_nn_p0/L_n",
+          "I=I_0(e^(V/V_T)-1)",
+          "C_j=εA/W",
+          "W=√(2ε(V_bi-V)/qN_d)",
+          "β=I_c/I_b",
+          "α=I_c/I_e",
+          "f_T=1/(2πτ_ec)",
+          "g_m=I_c/V_T",
+          "r_π=β/g_m",
+          "A_v=-g_mR_c",
+          "A_i=β",
+          "R_in=r_π",
+          "R_out≈R_c",
+          "f_H=1/(2πR_tC_t)",
+          "GBW=A_vf_H",
+          "SR=dV_out/dt|_max",
+          "V_OH=V_DD",
+          "V_OL=0",
+          "NM_H=V_OH-V_IH",
+          "NM_L=V_IL-V_OL",
+          "t_pHL=0.69R_nC_L",
+          "t_pLH=0.69R_pC_L",
+          "P_d=V_DD(I_stat+I_dyn)",
+          "E=∫P_d(t)dt",
+          "DP=PPI×CPI×CT",
+          "IPS=f×IPC",
+          "T=1/f",
+          "CPI=1+MPI",
+          "E=1/2CV²",
+          "P=CV²f",
+          "D=1/(1+Z)",
+          "R=1/(1+Z)",
+          "H=Z/(1+Z)",
+          "F=1/(1+Z)",
+          "M=Z/(1+Z)",
+          "A=1/(1+Z)",
+          "B=Z/(1+Z)",
+          "C=1/(1+Z)",
+          "N=Z/(1+Z)",
+          "O=1/(1+Z)",
+          "P=Z/(1+Z)",
+          "Q=1/(1+Z)",
+          "S=Z/(1+Z)",
+          "T=1/(1+Z)",
+          "U=Z/(1+Z)",
+          "V=1/(1+Z)",
+          "W=Z/(1+Z)",
+          "X=1/(1+Z)",
+          "Y=Z/(1+Z)",
+          "Z=1/(1+Z)",
+        ];
+
+        for (let i = 0; i < 50; i++) {
+          const symbol = document.createElement("div");
+          symbol.className = "eng-symbol";
+          symbol.textContent =
+            engSymbols[Math.floor(Math.random() * engSymbols.length)];
+
+          // Random position
+          symbol.style.left = `${Math.random() * 100}%`;
+          symbol.style.top = `${Math.random() * 100}%`;
+
+          // Random animation duration
+          symbol.style.animationDuration = `${10 + Math.random() * 20}s`;
+
+          // Random delay
+          symbol.style.animationDelay = `${Math.random() * 5}s`;
+
+          engBackground.appendChild(symbol);
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById("topic-search");
+        searchInput.addEventListener("input", function () {
+          const searchTerm = this.value.toLowerCase();
+          const cards = document.querySelectorAll(".section-card");
+
+          cards.forEach((card) => {
+            const title = card
+              .querySelector(".section-title")
+              .textContent.toLowerCase();
+
+            if (title.includes(searchTerm)) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+
+        // Add hover effects to cards
+        const cards = document.querySelectorAll(".section-card");
+        cards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-8px)";
+            this.style.boxShadow = "0 12px 25px rgba(0,0,0,0.15)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0)";
+            this.style.boxShadow = "0 6px 15px rgba(0,0,0,0.1)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
